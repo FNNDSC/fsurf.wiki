@@ -69,27 +69,9 @@ The index.html
         -moz-box-sizing: border-box;
         box-sizing: border-box;
       }
-      div#directoryselection{
-        margin-top: 10px;
-      }
-      h2{
-        font-size: 24px;
-      }
-      p{
-        font-size: 14px;
-        font-weight: bold;
-      }
-      div#thumbnail{
-        margin-top: 24px;
-        display: none;
-      }
-      img{
-        height: 96px;
-        width: 96px;
-      }
       div#renderercontainer{
         background-color: #353535;
-        height: calc(100vh - 300px);
+        height: 100vh;
         width: 100%;
         margin: 0;
       }
@@ -98,16 +80,6 @@ The index.html
   </head>
 
   <body>
-
-    <div id="directoryselection">
-      <h2>Click the button below to choose an image volume</h2>
-      <input id="dirbtn" type="file" multiple>
-    </div>
-
-    <div id="thumbnail">
-      <p>Thumbnail:<p>
-      <img id="thImg">
-    </div>
 
     <div id="renderercontainer"></div>
 
