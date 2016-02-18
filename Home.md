@@ -61,7 +61,8 @@ The index.html
   <body>
     HELLO FROM FSURF!
  
-    <script data-main="js/main" src="../bower_components/requirejs/require.js">    </script>
+    <script data-main="js/main" src="../bower_components/requirejs/require.js">    
+    </script>
   </body>
 </html>
 ````
