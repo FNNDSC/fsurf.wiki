@@ -2,6 +2,8 @@
 
 ## Create the repo / clone initial
 
+## First time setup
+
 ### bower.json
 
 First, in the checkout, create a bower.json
@@ -36,3 +38,30 @@ In the root of the repo create a .bowerrc which specifies where the bower compon
 }
 ````
 
+#### index.html for app.
+
+Now, create a directory "app" and create and index.html
+
+````
+mkdir src/js src/styles src/templates src/lib
+cd src
+touch index.html
+````
+
+The index.html
+
+````
+<!DOCTYPE html >
+<html>
+  <head>
+    <meta charset="utf-8" >
+    <title>hello world demo</title>
+  </head>
+  
+  <body>
+    HELLO FROM FSURF!
+ 
+    <script data-main="js/main" src="bower_components/requirejs/require.js">    </script>
+  </body>
+</html>
+````
