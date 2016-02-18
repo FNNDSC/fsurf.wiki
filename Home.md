@@ -66,3 +66,47 @@ The index.html
   </body>
 </html>
 ````
+
+#### main
+
+Goto ```src/js``` and create the main file ```main.js```
+
+````
+require.config({
+  paths: {
+    jquery: ['https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min', '../../bower_components/jquery/dist/jquery.min'],
+    jquery_ui: ['https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.2/jquery-ui.min', '../../bower_components/jquery-ui/jquery-ui.min']
+  },
+  // use packages to be able to use relative path in the package
+  packages: [
+  // bower packages
+  {
+    name: 'rendererjsPackage', // used for mapping...
+    location: '../../bower_components/rendererjs/src',   // relative to base url
+    main: 'js/rendererjs'
+  },
+  {
+    name: 'viewerjsPackage', // used for mapping...
+    location: '../../bower_components/viewerjs/src',   // relative to base url
+    main: 'js/viewerjs'
+  },
+  {
+    name: 'thbarjsPackage', // used for mapping...
+    location: '../../bower_components/thbarjs/src',   // relative to base url
+    main: 'js/thbarjs'
+  }
+  ]
+});
+require([
+  'rendererjsPackage',
+  'viewerjsPackage',
+  'thbarjsPackage',
+  'jquery', 'jquery_ui'], function(renderer, viewer, thbar, $) {
+  
+  window.console.log('ready to rock');
+  window.console.log(renderer);
+  window.console.log(viewer);
+  window.console.log(thbar);
+});
+````
+
