@@ -73,6 +73,7 @@ Goto ```src/js``` and create the main file ```main.js```
 
 ````
 require.config({
+  baseUrl: '.',
   paths: {
     jquery: ['https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min', '../../bower_components/jquery/dist/jquery.min'],
     jquery_ui: ['https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.2/jquery-ui.min', '../../bower_components/jquery-ui/jquery-ui.min']
@@ -81,18 +82,18 @@ require.config({
   packages: [
   // bower packages
   {
-    name: 'rendererjsPackage', // used for mapping...
-    location: '../../bower_components/rendererjs/src',   // relative to base url
+    name: 'rendererjsPackage',
+    location: '../../bower_components/rendererjs/src',
     main: 'js/rendererjs'
   },
   {
-    name: 'viewerjsPackage', // used for mapping...
-    location: '../../bower_components/viewerjs/src',   // relative to base url
+    name: 'viewerjsPackage',
+    location: '../../bower_components/viewerjs/src',
     main: 'js/viewerjs'
   },
   {
-    name: 'thbarjsPackage', // used for mapping...
-    location: '../../bower_components/thbarjs/src',   // relative to base url
+    name: 'thbarjsPackage',
+    location: '../../bower_components/thbarjs/src',
     main: 'js/thbarjs'
   }
   ]
