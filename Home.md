@@ -22,7 +22,8 @@ First, in the checkout, create a bower.json
     "requirejs": "~2.1.15",
     "viewerjs": "FNNDSC/viewerjs#master",
     "rendererjs": "FNNDSC/rendererjs#master",
-    "thbarjs": "FNNDSC/thbarjs#master"
+    "thbarjs": "FNNDSC/thbarjs#master",
+    "mri_testdata": "https://github.com/FNNDSC/mri_testdata.git#master"
   }
 }
 ````
@@ -123,8 +124,8 @@ The index.html
 Goto ```src/js``` and create the main file ```main.js```
 
 ````
-require.config({
-  baseUrl: '.',
+equire.config({
+  baseUrl: 'js',
   paths: {
     jquery: ['https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min', '../../bower_components/jquery/dist/jquery.min'],
     jquery_ui: ['https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.2/jquery-ui.min', '../../bower_components/jquery-ui/jquery-ui.min']
@@ -154,11 +155,33 @@ require([
   'viewerjsPackage',
   'thbarjsPackage',
   'jquery', 'jquery_ui'], function(renderer, viewer, thbar, $) {
-  
-  window.console.log('ready to rock');
-  window.console.log(renderer);
-  window.console.log(viewer);
-  window.console.log(thbar);
+
+   window.console.log('ready to rock');
+   window.console.log(renderer);
+   window.console.log(viewer);
+   window.console.log(thbar);
+
+   // Image file object
+    var imgFileObj = {
+      baseUrl: 'volumes/nii/',
+      imgType: 'vol',
+      files: [{url: 'mri_testdata/volumes/nii/s34654_df.nii', name: 's34654_df.nii', remote: true}],
+      json: {'url': 'mri_testdata/json/s34654_df.json', name: 's34654_df.json', 'remote': true}
+    };
+
+    // renderer options object
+    var options = {
+      container: 'renderercontainer',
+      rendererId: 'xtkrenderercont',
+      orientation: 'Z'
+    };
+
+    var  r = new rendererjs.Renderer(options);
+
+    r.init(imgFileObj, function() {
+          console.log('rendered!');
+        });
+
 });
 ````
 
