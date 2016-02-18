@@ -55,14 +55,65 @@ The index.html
 <html>
   <head>
     <meta charset="utf-8" >
-    <title>hello world demo</title>
+    <title>renderjs demo</title>
+    <!--Include jquery ui styles -->
+    <link rel="stylesheet"  href="../bower_components/jquery-ui/themes/base/jquery-ui.min.css">
+    <!--Include renderer box styles -->
+    <link rel="stylesheet"  href="../bower_components/rendererjs/src/styles/rendererjs.css">
+
+    <!--Application styles -->
+    <style>
+      *{
+        -webkit-box-sizing: border-box;
+        -moz-box-sizing: border-box;
+        box-sizing: border-box;
+      }
+      div#directoryselection{
+        margin-top: 10px;
+      }
+      h2{
+        font-size: 24px;
+      }
+      p{
+        font-size: 14px;
+        font-weight: bold;
+      }
+      div#thumbnail{
+        margin-top: 24px;
+        display: none;
+      }
+      img{
+        height: 96px;
+        width: 96px;
+      }
+      div#renderercontainer{
+        background-color: #353535;
+        height: calc(100vh - 300px);
+        width: 100%;
+        margin: 0;
+      }
+    </style>
+
   </head>
-  
+
   <body>
-    HELLO FROM FSURF!
- 
-    <script data-main="js/main" src="../bower_components/requirejs/require.js">    
+
+    <div id="directoryselection">
+      <h2>Click the button below to choose an image volume</h2>
+      <input id="dirbtn" type="file" multiple>
+    </div>
+
+    <div id="thumbnail">
+      <p>Thumbnail:<p>
+      <img id="thImg">
+    </div>
+
+    <div id="renderercontainer"></div>
+
+    <!-- Load scripts -->
+    <script data-main="js/main" src="../bower_components/requirejs/require.js">
     </script>
+
   </body>
 </html>
 ````
@@ -110,4 +161,12 @@ require([
   window.console.log(thbar);
 });
 ````
+
+## Download dependencies
+
+In the root, run
+
+```
+bower install
+```
 
