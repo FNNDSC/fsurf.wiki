@@ -34,13 +34,13 @@ In the root of the repo create a .bowerrc which specifies where the bower compon
 
 ````
 {
-  "directory": "app/bower_components"
+  "directory": "bower_components"
 }
 ````
 
 #### index.html for app.
 
-Now, create a directory "app" and create and index.html
+Now, create a directory "src" and create and index.html
 
 ````
 mkdir src/js src/styles src/templates src/lib
@@ -61,7 +61,7 @@ The index.html
   <body>
     HELLO FROM FSURF!
  
-    <script data-main="js/main" src="bower_components/requirejs/require.js">    </script>
+    <script data-main="js/main" src="../bower_components/requirejs/require.js">    </script>
   </body>
 </html>
 ````
