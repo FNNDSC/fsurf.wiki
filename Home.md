@@ -44,7 +44,7 @@ In the root of the repo create a .bowerrc which specifies where the bower compon
 Now, create a directory "src" and create and index.html
 
 ````
-mkdir src/js src/styles src/templates src/lib
+mkdir src/js src/js/lib src/styles src/templates 
 cd src
 touch index.html
 ````
@@ -164,4 +164,11 @@ In the root, run
 ```
 bower install
 ```
+
+
+#### Using XTK directly in this repo
+
+If we want to use a custom lib that is not installed through bower (eg. XTK) in the current repo then we just add it to the ```src/js/lib``` directory.
+
+
 
