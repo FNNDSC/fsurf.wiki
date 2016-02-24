@@ -84,7 +84,7 @@ The index.html
     <div id="renderercontainer"></div>
 
     <!-- Load scripts -->
-    <script data-main="js/main" src="../bower_components/requirejs/require.js">
+    <script data-main="main" src="../bower_components/requirejs/require.js">
     </script>
 
   </body>
@@ -93,68 +93,94 @@ The index.html
 
 #### main
 
-Goto ```src/js``` and create the main file ```main.js```
+Create the main file ```main.js```
 
 ````
-equire.config({
-  baseUrl: 'js',
+require.config({
+  baseUrl: '../',
   paths: {
-    jquery: ['https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min', '../../bower_components/jquery/dist/jquery.min'],
-    jquery_ui: ['https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.2/jquery-ui.min', '../../bower_components/jquery-ui/jquery-ui.min']
+    jquery: ['https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min', 'bower_components/jquery/dist/jquery.min'],
+    jquery_ui: ['https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.2/jquery-ui.min', 'bower_components/jquery-ui/jquery-ui.min']
   },
   // use packages to be able to use relative path in the package
   packages: [
-  // bower packages
-  {
-    name: 'rendererjsPackage',
-    location: '../../bower_components/rendererjs/src',
-    main: 'js/rendererjs'
-  },
-  {
-    name: 'viewerjsPackage',
-    location: '../../bower_components/viewerjs/src',
-    main: 'js/viewerjs'
-  },
-  {
-    name: 'thbarjsPackage',
-    location: '../../bower_components/thbarjs/src',
-    main: 'js/thbarjs'
-  }
+
+    {
+      name: 'fsurf', // used for mapping...
+      location: './', // relative to base url
+      main: 'src/js/fsurf'
+    }
   ]
 });
-require([
-  'rendererjsPackage',
-  'viewerjsPackage',
-  'thbarjsPackage',
-  'jquery', 'jquery_ui'], function(renderer, viewer, thbar, $) {
 
-   window.console.log('ready to rock');
-   window.console.log(renderer);
-   window.console.log(viewer);
-   window.console.log(thbar);
+require(['fsurf'], function(fsurf) {
 
-   // Image file object
-    var imgFileObj = {
-      baseUrl: 'volumes/nii/',
-      imgType: 'vol',
-      files: [{url: 'mri_testdata/volumes/nii/s34654_df.nii', name: 's34654_df.nii', remote: true}],
-      json: {'url': 'mri_testdata/json/s34654_df.json', name: 's34654_df.json', 'remote': true}
-    };
+  fsurf.init();
+  fsurf.printBowerDependencies();
 
-    // renderer options object
-    var options = {
-      container: 'renderercontainer',
-      rendererId: 'xtkrenderercont',
-      orientation: 'Z'
-    };
+  // Image file object
+  var baseUrl = '../bower_components/'
 
-    var  r = new rendererjs.Renderer(options);
+  var imgFileObj = {
+    baseUrl: baseUrl,
+    imgType: 'vol',
+    files: [{url: baseUrl + 'mri_testdata/volumes/nii/s34654_df.nii', name: 's34654_df.nii', remote: true}],
+    json: {'url': baseUrl + 'mri_testdata/json/s34654_df.json', name: 's34654_df.json', 'remote': true}
+  };
 
-    r.init(imgFileObj, function() {
-          console.log('rendered!');
-        });
+  // renderer options object
+  var renderOptions = {
+    container: 'renderercontainer',
+    rendererId: 'xtkrenderercont',
+    orientation: 'Z'
+  };
+
+  fsurf.renderImgVolume(imgFileObj, renderOptions);
 
 });
+````
+
+Goto ```src/js``` and create fsurf module with relative paths to both local and bower component dependencies
+
+````
+define(
+  [
+  // bower components
+  '../../bower_components/rendererjs/src/js/rendererjs',
+  '../../bower_components/viewerjs/src/js/viewerjs',
+  '../../bower_components/thbarjs/src/js/thbarjs',
+
+  // relative paths to local non-AMD modules
+  './lib/xtk',
+
+  ], function(renderer, viewer, thbar) {
+
+    fsurf = {};
+
+    fsurf.init = function() {
+
+      window.console.log('ready to rock');
+    };
+
+    fsurf.printBowerDependencies = function() {
+
+      window.console.log('rendererjs', renderer);
+      window.console.log('viewerjs', viewer);
+      window.console.log('thbarjs', thbar);
+      window.console.log('XTK', X);
+    };
+
+    fsurf.renderImgVolume = function(imgFileObj, rendererOptions) {
+
+      var  r = new renderer.Renderer(rendererOptions);
+
+      r.init(imgFileObj, function() {
+            console.log('rendered!');
+        });
+    };
+
+    return fsurf;
+  });
 ````
 
 ## Download dependencies
@@ -164,11 +190,6 @@ In the root, run
 ```
 bower install
 ```
-
-
-#### Using XTK directly in this repo
-
-If we want to use a custom lib that is not installed through bower (eg. XTK) in the current repo then we just add it to the ```src/js/lib``` directory.
 
 
 
