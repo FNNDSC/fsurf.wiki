@@ -102,7 +102,8 @@ require.config({
     jquery: ['https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min', 'bower_components/jquery/dist/jquery.min'],
     jquery_ui: ['https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.2/jquery-ui.min', 'bower_components/jquery-ui/jquery-ui.min']
   },
-  // use packages to be able to use relative path in the package
+
+  // use packages to be able to use relative paths in the package
   packages: [
 
     {
